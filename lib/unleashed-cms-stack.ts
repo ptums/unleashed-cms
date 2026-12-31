@@ -114,7 +114,7 @@ export class UnleashedCmsStack extends cdk.Stack {
 
     const getPageFn = new NodejsFunction(this, "GetPageFn", {
       entry: "lambda/get-pages.ts",
-      runtime: lambda.Runtime.NODEJS_22_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       environment: {
         TABLE_NAME: table.tableName,
       },
@@ -131,7 +131,7 @@ export class UnleashedCmsStack extends cdk.Stack {
 
     const listPagesFn = new NodejsFunction(this, "ListPagesFn", {
       entry: "lambda/list-pages.ts",
-      runtime: lambda.Runtime.NODEJS_22_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       environment: {
         TABLE_NAME: table.tableName,
       },
@@ -182,7 +182,7 @@ export class UnleashedCmsStack extends cdk.Stack {
     // The public list of published slugs in 1 collection (see list-published.ts).
     const listPublishedFn = new NodejsFunction(this, "ListPublishedFn", {
       entry: "lambda/list-published.ts",
-      runtime: lambda.Runtime.NODEJS_22_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       environment: {
         TABLE_NAME: table.tableName,
       },
@@ -228,7 +228,7 @@ export class UnleashedCmsStack extends cdk.Stack {
     ) => {
       const fn = new NodejsFunction(this, id, {
         entry,
-        runtime: lambda.Runtime.NODEJS_22_X,
+        runtime: lambda.Runtime.NODEJS_24_X,
         environment: env,
         ...options,
       });
@@ -359,7 +359,7 @@ export class UnleashedCmsStack extends cdk.Stack {
 
     const notifyFn = new NodejsFunction(this, "NotifyNewSubmissionFn", {
       entry: "lambda/notify-new-submission.ts",
-      runtime: lambda.Runtime.NODEJS_22_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       architecture: lambda.Architecture.ARM_64,
       environment: { TOPIC_ARN: submissionAlerts.topicArn },
       logGroup: new logs.LogGroup(this, "NotifyNewSubmissionLogs", {
